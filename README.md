@@ -30,3 +30,10 @@ The trade-off: the implementation is byte-oriented rather than character-oriente
 ## Awkward edge
 
 An empty pattern matches at index 0 for `boyerMooreSearch`, and `boyerMooreSearchAll` returns every index from 0 to the text length inclusive. This is a deliberate choice: it makes the behaviour total and predictable, and it mirrors how many string libraries treat empty search strings.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
